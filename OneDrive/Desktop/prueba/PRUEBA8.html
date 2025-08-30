@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Campeonato - Club de Voleibol</title>
+  <link rel="stylesheet" href="styles/principal.css">
+  <link rel="stylesheet" href="styles/registrar_deportista.css">
+</head>
+<body>
+
+  <header>
+    <h1>Crear Campeonato</h1>
+  </header>
+
+  <main>
+    <form class="formulario" id="form-campeonato">
+      <label for="id_campeonato">ID del Campeonato:</label>
+      <input type="text" id="id_campeonato" name="id_campeonato" readonly>
+
+      <label for="nombre-campeonato">Nombre del Campeonato:</label>
+      <input type="text" id="nombre-campeonato" name="nombre-campeonato" required>
+
+      <label for="fecha">Fecha de Inicio:</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <label for="hora">Hora de Inicio:</label>
+      <input type="time" id="hora" name="hora" required>
+
+      <label for="sede">Sede:</label>
+      <input type="text" id="sede" name="sede" required>
+
+      <label for="categoria">Categoría:</label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Seleccionar Categoría</option>
+        <option value="benjamin">Benjamín</option>
+        <option value="mini">Mini</option>
+        <option value="infantil">Infantil</option>
+      </select>
+
+      <button type="submit" class="btn">Crear Campeonato</button>
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2025 Club Deportivo de Voleibol - Todos los derechos reservados.
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const base = 100;
+      let id = localStorage.getItem("ultimoIdCampeonato");
+      id = id ? parseInt(id) + 1 : base;
+      document.getElementById("id_campeonato").value = id;
+      localStorage.setItem("ultimoIdCampeonato", id);
+
+      const form = document.getElementById("form-campeonato");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const campeonato = {
+          id: id,
+          nombre: document.getElementById("nombre-campeonato").value.trim(),
+          fecha: document.getElementById("fecha").value,
+          hora: document.getElementById("hora").value,
+          sede: document.getElementById("sede").value.trim(),
+          categoria: document.getElementById("categoria").value
+        };
+
+        if (!campeonato.nombre || !campeonato.fecha || !campeonato.hora || !campeonato.sede || !campeonato.categoria) {
+          alert("Por favor complete todos los campos.");
+          return;
+        }
+
+        let campeonatos = JSON.parse(localStorage.getItem("campeonatos")) || [];
+        campeonatos.push(campeonato);
+        localStorage.setItem("campeonatos", JSON.stringify(campeonatos));
+
+        alert("Campeonato creado correctamente ✅");
+        form.reset();
+
+        id++;
+        localStorage.setItem("ultimoIdCampeonato", id);
+        document.getElementById("id_campeonato").value = id;
+      });
+    });
+  </script>
+</body>
+</html>
